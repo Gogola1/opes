@@ -1,0 +1,2116 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OPES project architecture, pages, API, backend and database documentation">
+      
+      
+        <meta name="author" content="OPES">
+      
+      
+      
+        <link rel="prev" href="../admin-panel/">
+      
+      
+        <link rel="next" href="../../frontend/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>მაგალითი — გვერდის რედაქტორი - OPES Technical Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OPES Technical Documentation" class="md-header__button md-logo" aria-label="OPES Technical Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OPES Technical Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              მაგალითი — გვერდის რედაქტორი
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OPES Technical Documentation" class="md-nav__button md-logo" aria-label="OPES Technical Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OPES Technical Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Project overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Pages
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Pages
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-pages-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pages map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../public/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Public pages
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Admin panel
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    მაგალითი — გვერდის რედაქტორი
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    მაგალითი — გვერდის რედაქტორი
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. რას მართავს ეს გვერდი
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. სად იხსნება
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. გვერდის სრული გზა — ეკრანიდან ბაზამდე
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. რა ხდება გვერდის გახსნისას
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. სქრინზე ნაჩვენები ველები
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. სქრინზე ნაჩვენები ველები">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 პარამეტრები
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      სტატუსის რეალური ქცევა
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 გვერდის ტექსტები
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url" class="md-nav__link">
+    <span class="md-ellipsis">
+      URL სეგმენტი — რატომ არის მნიშვნელოვანი
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. სექციები — რას ნიშნავს ქვედა ნაწილი
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. სექციები — რას ნიშნავს ქვედა ნაწილი">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      თითოეულ სექციაში
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      სექციის პუნქტები
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. „შენახვა“ — ზუსტად რა ხდება
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. „შენახვა“ — ზუსტად რა ხდება">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      მოთხოვნის რეალური ფორმა
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-backend-" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Backend-ის გადაწყვეტილებები და ბიზნეს-წესები
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. მონაცემთა ბაზის რუკა
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. ვის რა დავალება უნდა მისცე
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. მოკლე ინსტრუქცია არატექნიკური მომხმარებლისთვის
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. კოდის საწყისი წერტილები დეველოპერისთვის
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. შემოწმების checklist ცვლილების შემდეგ
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../frontend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Frontend
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Frontend
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../frontend/routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Routing and locales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../frontend/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Components
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../backend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Backend
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Backend
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Controllers and services
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Authentication and security
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    API
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/public/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Public API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Admin API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../database/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Database
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Database
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../database/schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tables and relations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../database/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Migrations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../business-flows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Architecture
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    System architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../engineering-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Engineering guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Decisions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Changelog
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Glossary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. რას მართავს ეს გვერდი
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. სად იხსნება
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. გვერდის სრული გზა — ეკრანიდან ბაზამდე
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. რა ხდება გვერდის გახსნისას
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. სქრინზე ნაჩვენები ველები
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. სქრინზე ნაჩვენები ველები">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 პარამეტრები
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      სტატუსის რეალური ქცევა
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 გვერდის ტექსტები
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url" class="md-nav__link">
+    <span class="md-ellipsis">
+      URL სეგმენტი — რატომ არის მნიშვნელოვანი
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. სექციები — რას ნიშნავს ქვედა ნაწილი
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. სექციები — რას ნიშნავს ქვედა ნაწილი">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      თითოეულ სექციაში
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      სექციის პუნქტები
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. „შენახვა“ — ზუსტად რა ხდება
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. „შენახვა“ — ზუსტად რა ხდება">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      მოთხოვნის რეალური ფორმა
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-backend-" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Backend-ის გადაწყვეტილებები და ბიზნეს-წესები
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. მონაცემთა ბაზის რუკა
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. ვის რა დავალება უნდა მისცე
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. მოკლე ინსტრუქცია არატექნიკური მომხმარებლისთვის
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. კოდის საწყისი წერტილები დეველოპერისთვის
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. შემოწმების checklist ცვლილების შემდეგ
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">გვერდის რედაქტორი — სრული მაგალითი</h1>
+<p>ეს დოკუმენტი ხსნის სურათზე ნაჩვენებ ადმინისტრაციულ გვერდს: <strong>„გვერდები → კონკრეტული გვერდის რედაქტირება“</strong>. მისი მიზანია, კოდის გახსნის გარეშე გაიგო:</p>
+<ul>
+<li>რას ცვლის ეს ეკრანი;</li>
+<li>სად ინახება თითოეული ველი;</li>
+<li>რა ხდება „შენახვის“ დაჭერისას;</li>
+<li>რომელ ადამიანს უნდა მისცე დავალება, თუ ფუნქციის შეცვლა გინდა.</li>
+</ul>
+<blockquote>
+<p>ეს არ არის ზოგადი აღწერა — ქვემოთ მოცემული ინფორმაცია აღებულია OPES-ის მიმდინარე frontend, backend და database კოდიდან.</p>
+</blockquote>
+<h2 id="1">1. რას მართავს ეს გვერდი</h2>
+<p>ეს არის CMS-ის რედაქტორი <strong>საჯარო ვებგვერდის ერთ-ერთი გვერდისთვის</strong> — მაგალითად <code>about</code>, <code>home</code> ან სხვა წინასწარ შექმნილი გვერდი.</p>
+<p>ადმინისტრატორი აქედან მართავს:</p>
+<ol>
+<li>გვერდის სტატუსს — გამოქვეყნებულია, draft-ია თუ არქივშია;</li>
+<li>გვერდების დალაგების რიგს;</li>
+<li>სოციალურ ქსელში გაზიარების preview სურათს (Open Graph image);</li>
+<li>გვერდის სათაურს, URL-ს, ტექსტს და SEO მონაცემებს სამ ენაზე;</li>
+<li>გვერდზე გამოსაჩენ სექციებსა და მათი შიგნით არსებულ პუნქტებს.</li>
+</ol>
+<h2 id="2">2. სად იხსნება</h2>
+<table>
+<thead>
+<tr>
+<th>საკითხი</th>
+<th>მნიშვნელობა</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ადმინისტრაციული URL</td>
+<td><code>/admin/pages/{id}</code></td>
+</tr>
+<tr>
+<td>მაგალითი</td>
+<td><code>/admin/pages/1</code></td>
+</tr>
+<tr>
+<td>გვერდების სია</td>
+<td><code>/admin/pages</code></td>
+</tr>
+<tr>
+<td>ვინ იყენებს</td>
+<td>ავტორიზებული ადმინისტრატორი</td>
+</tr>
+<tr>
+<td>საწყისი frontend ფაილი</td>
+<td><code>frontend/app/admin/(panel)/pages/[id]/page.tsx</code></td>
+</tr>
+<tr>
+<td>backend API</td>
+<td><code>/api/admin/pages/{id}</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>{id}</code> არის ბაზაში არსებული გვერდის რიცხვითი იდენტიფიკატორი. მაგალითად, URL-ში <code>1</code> ნიშნავს <code>pages.id = 1</code> ჩანაწერს.</p>
+<h2 id="3">3. გვერდის სრული გზა — ეკრანიდან ბაზამდე</h2>
+<div class="highlight"><pre><span></span><code>flowchart LR
+    A[ადმინისტრატორი ხსნის&lt;br/&gt;/admin/pages/1] --&gt; B[Next.js PageEditor]
+    B --&gt;|GET /api/admin/pages/1| C[AdminPageController]
+    C --&gt; D[AdminPageService]
+    D --&gt; E[(pages და დაკავშირებული ცხრილები)]
+    E --&gt; D --&gt; C --&gt; B
+    B --&gt; F[ფორმა ეკრანზე]
+    F --&gt;|შენახვა| B
+    B --&gt;|PUT /api/admin/pages/1| C
+    C --&gt; D
+    D --&gt; E
+    D --&gt; G[(audit_log)]
+</code></pre></div>
+<p>მარტივი ენით: ეკრანი იღებს გვერდის მთელ კონტენტს API-დან, აჩვენებს ფორმად და შენახვისას იმავე API-ს უბრუნებს შეცვლილ მონაცემებს.</p>
+<h2 id="4">4. რა ხდება გვერდის გახსნისას</h2>
+<p>როცა ადმინი ხსნის <code>/admin/pages/1</code>-ს, frontend აგზავნის ორ ნაბიჯად მუშაობას:</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant A as ადმინისტრატორი
+    participant F as ადმინისტრაციული UI
+    participant API as ადმინისტრაციული API
+    participant S as AdminPageService
+    participant DB as მონაცემთა ბაზა
+
+    A-&gt;&gt;F: ხსნის /admin/pages/1
+    F-&gt;&gt;API: GET /api/admin/pages/1
+    API-&gt;&gt;S: get(1)
+    S-&gt;&gt;DB: კითხულობს page, translations, sections, items
+    DB--&gt;&gt;S: გვერდის სრული მოდელი
+    S--&gt;&gt;API: PageView JSON
+    API--&gt;&gt;F: 200 OK
+    F--&gt;&gt;A: აჩვენებს შევსებულ ფორმას
+</code></pre></div>
+<p>თუ <code>id</code> არ არსებობს, backend აბრუნებს "Page not found" შეცდომას და ეკრანი აჩვენებს შეცდომის ბლოკს ხელახლა ცდის ღილაკით.</p>
+<h2 id="5">5. სქრინზე ნაჩვენები ველები</h2>
+<h3 id="51">5.1 პარამეტრები</h3>
+<table>
+<thead>
+<tr>
+<th>ველი ეკრანზე</th>
+<th>რას მართავს</th>
+<th>სად ინახება</th>
+<th>მნიშვნელოვანი წესი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>სტატუსი</strong></td>
+<td>გვერდის მდგომარეობა</td>
+<td><code>pages.status</code></td>
+<td>დასაშვებია <code>draft</code>, <code>published</code>, <code>archived</code></td>
+</tr>
+<tr>
+<td><strong>დალაგების რიგი</strong></td>
+<td>სიებში/მართვის პანელში თანმიმდევრობა</td>
+<td><code>pages.sort_order</code></td>
+<td>პატარა რიცხვი ადრე მოდის</td>
+</tr>
+<tr>
+<td><strong>გამოქვეყნდა</strong></td>
+<td>პირველად გამოქვეყნების დრო</td>
+<td><code>pages.published_at</code></td>
+<td>ეკრანზე მხოლოდ წასაკითხად ჩანს</td>
+</tr>
+<tr>
+<td><strong>Open Graph სურათი</strong></td>
+<td>Facebook/LinkedIn და სხვა გაზიარების preview სურათი</td>
+<td><code>pages.og_image_id → media.id</code></td>
+<td>სურათის წაშლისას კავშირი ხდება <code>NULL</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">სტატუსის რეალური ქცევა</h3>
+<div class="highlight"><pre><span></span><code>stateDiagram-v2
+    [*] --&gt; draft
+    draft --&gt; published: ადმინისტრატორი ირჩევს „გამოქვეყნებული“ და ინახავს
+    published --&gt; draft: სტატუსის შეცვლა და შენახვა
+    published --&gt; archived: სტატუსის შეცვლა და შენახვა
+    archived --&gt; draft: სტატუსის შეცვლა და შენახვა
+</code></pre></div>
+<p>როცა გვერდი პირველად გადადის <code>published</code> მდგომარეობაში და <code>published_at</code> ცარიელია, backend ავტომატურად წერს მიმდინარე UTC დროს. UI-დან ეს თარიღი ხელით არ იცვლება: ველი disabled-ია და მხოლოდ ინფორმაციისთვისაა.</p>
+<h3 id="52">5.2 გვერდის ტექსტები</h3>
+<p>ტექსტები არსებობს სამ ენაზე: ქართული (<code>ka</code>), ინგლისური (<code>en</code>) და რუსული (<code>ru</code>). თითო ენას საკუთარი ჩანაწერი აქვს <code>page_translations</code> ცხრილში.</p>
+<table>
+<thead>
+<tr>
+<th>ველი</th>
+<th>დანიშნულება</th>
+<th>სად ინახება</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>სათაური</td>
+<td>გვერდის მთავარი სათაური</td>
+<td><code>page_translations.title</code></td>
+</tr>
+<tr>
+<td>URL სეგმენტი</td>
+<td>მისამართის ბოლო ნაწილი, მაგალითად <code>about</code></td>
+<td><code>page_translations.slug</code></td>
+</tr>
+<tr>
+<td>შესავალი ტექსტი</td>
+<td>მოკლე intro ტექსტი</td>
+<td><code>page_translations.lead</code></td>
+</tr>
+<tr>
+<td>ძირითადი ტექსტი (HTML)</td>
+<td>გვერდის მთავარი rich text შიგთავსი</td>
+<td><code>page_translations.body_html</code></td>
+</tr>
+<tr>
+<td>SEO სათაური</td>
+<td>browser/search title-ის override</td>
+<td><code>page_translations.meta_title</code></td>
+</tr>
+<tr>
+<td>SEO აღწერა</td>
+<td>search result/social description</td>
+<td><code>page_translations.meta_description</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="url">URL სეგმენტი — რატომ არის მნიშვნელოვანი</h3>
+<p>თუ ქართულ ჩანართში URL სეგმენტია <code>about</code>, საჯარო მისამართი სავარაუდოდ იქნება:</p>
+<div class="highlight"><pre><span></span><code>/ka/about
+</code></pre></div>
+<p>იგივე URL ერთ ენაში მხოლოდ ერთ გვერდს შეიძლება ჰქონდეს: ბაზაში არსებობს unique index <code>UX_page_translations_slug(locale_code, slug)</code>.</p>
+<h2 id="6">6. სექციები — რას ნიშნავს ქვედა ნაწილი</h2>
+<p>გვერდი მარტო ერთი ტექსტი არ არის. ის შედგება სექციებისგან: hero, ტექსტური ბლოკი, ბარათების სია, ციტატა და სხვ. მათი კონკრეტული ვიზუალური გამოყენება დამოკიდებულია საჯარო frontend-ის შესაბამის კომპონენტზე.</p>
+<div class="highlight"><pre><span></span><code>flowchart TB
+    P[გვერდი] --&gt; T[გვერდის ტექსტი&lt;br/&gt;სამ ენაზე]
+    P --&gt; S1[სექცია 1]
+    P --&gt; S2[სექცია 2]
+    P --&gt; SN[სექცია N]
+    S1 --&gt; ST[სექციის ტექსტი&lt;br/&gt;სამ ენაზე]
+    S1 --&gt; I1[პუნქტი 1]
+    S1 --&gt; I2[პუნქტი 2]
+    I1 --&gt; IT[პუნქტის ტექსტი&lt;br/&gt;სამ ენაზე]
+</code></pre></div>
+<h3 id="_3">თითოეულ სექციაში</h3>
+<table>
+<thead>
+<tr>
+<th>ველი</th>
+<th>დანიშნულება</th>
+<th>ბაზის ველი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>სექციის კოდი</td>
+<td>ტექნიკური, უნიკალური სახელწოდება — მაგალითად <code>hero</code></td>
+<td><code>page_sections.section_key</code></td>
+</tr>
+<tr>
+<td>სექციის ტიპი</td>
+<td>frontend-ისთვის სექციის სახეობა — მაგალითად <code>text</code></td>
+<td><code>page_sections.section_type</code></td>
+</tr>
+<tr>
+<td>ბმულის მისამართი</td>
+<td>სექციის მოქმედების URL</td>
+<td><code>page_sections.link_path</code></td>
+</tr>
+<tr>
+<td>ხილვადი საიტზე</td>
+<td>სექციის გამოჩენა/დამალვა</td>
+<td><code>page_sections.is_visible</code></td>
+</tr>
+<tr>
+<td>სექციის სურათი</td>
+<td>კონკრეტული section-ის image</td>
+<td><code>page_sections.image_id → media.id</code></td>
+</tr>
+<tr>
+<td>სექციის ტექსტები</td>
+<td>სათაური, ტექსტი, quote, alt ტექსტი და სხვა</td>
+<td><code>page_section_translations</code></td>
+</tr>
+</tbody>
+</table>
+<p>სექციების <code>↑</code> და <code>↓</code> ღილაკები ცვლიან რიგს. შენახვისას frontend თავად ანიჭებს მათ <code>sortOrder</code>-ს: პირველი არის <code>0</code>, მეორე <code>1</code> და ასე შემდეგ.</p>
+<h3 id="_4">სექციის პუნქტები</h3>
+<p>პუნქტი არის სექციის ქვედა ელემენტი — მაგალითად ბარათი, სტატისტიკა, სერვისის მოკლე აღწერა ან ჩამონათვალის ერთეული.</p>
+<p>პუნქტს აქვს:</p>
+<ul>
+<li>ნომერი/label;</li>
+<li>ხილვადობის სტატუსი;</li>
+<li>ბმული;</li>
+<li>სამენოვანი სათაური, ტექსტი, ბმულის წარწერა და ტეგები.</li>
+</ul>
+<p>სექციის წაშლა ნიშნავს: შესაბამისი სექცია და მისი ყველა პუნქტი გაქრება გვერდიდან შენახვის მომენტში.</p>
+<blockquote>
+<p>გაფრთხილება: კოდში <code>orphanRemoval = true</code> გამოიყენება. ამიტომ როცა შენახვისას სექცია ან პუნქტი payload-ში აღარ იგზავნება, JPA მას ბაზიდანაც შლის. ეს მოქმედება აღსადგენი არ არის, თუ ბექაფი/ვერსია არ გაქვთ.</p>
+</blockquote>
+<h2 id="7">7. „შენახვა“ — ზუსტად რა ხდება</h2>
+<p>შენახვის ღილაკი აქტიური ხდება მხოლოდ მაშინ, როცა ფორმაში რამე შეიცვალა. გვერდიდან გასვლისას, შეუნახავი ცვლილებების შემთხვევაში, browser გაფრთხილებას აჩვენებს.</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant A as ადმინისტრატორი
+    participant UI as PageEditor
+    participant API as PUT /api/admin/pages/{id}
+    participant S as AdminPageService
+    participant DB as DB
+    participant L as audit_log
+
+    A-&gt;&gt;UI: ცვლის ველებს და აჭერს შენახვას
+    UI-&gt;&gt;API: PageUpsert JSON
+    API-&gt;&gt;S: update(id, request)
+    S-&gt;&gt;S: ამოწმებს სტატუსს და სექციებს
+    S-&gt;&gt;DB: ანახლებს page + translations
+    S-&gt;&gt;DB: ამატებს/აახლებს/შლის sections და items
+    S-&gt;&gt;L: წერს page.updated audit event-ს
+    DB--&gt;&gt;S: შენახული გვერდი
+    S--&gt;&gt;UI: 200 OK + განახლებული მონაცემი
+    UI--&gt;&gt;A: „გვერდი შენახულია“
+</code></pre></div>
+<h3 id="_5">მოთხოვნის რეალური ფორმა</h3>
+<p>Frontend ამ სტრუქტურას აგზავნის. ეს არის შემოკლებული, გასაგები მაგალითი:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"published"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sortOrder"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ogImageId"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"translations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ka"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"სტრატეგია, რომელიც სტაბილურ ზრდამდე მიგიყვანს"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"about"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"მოკლე შესავალი"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"bodyHtml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;p&gt;ძირითადი ტექსტი&lt;/p&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metaTitle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OPES — ჩვენს შესახებ"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metaDescription"</span><span class="p">:</span><span class="w"> </span><span class="s2">"კომპანიის მოკლე SEO აღწერა"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"sections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sectionKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hero"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sectionType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sortOrder"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"visible"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"imageId"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"linkPath"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ka/services"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"translations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"ka"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>API მოთხოვნა არის:</p>
+<div class="highlight"><pre><span></span><code><span class="err">PUT /api/admin/pages/{id}</span>
+<span class="err">Content-Type: application/json</span>
+</code></pre></div>
+<h2 id="8-backend-">8. Backend-ის გადაწყვეტილებები და ბიზნეს-წესები</h2>
+<table>
+<thead>
+<tr>
+<th>წესი</th>
+<th>სად სრულდება</th>
+<th>შედეგი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>უცნობი გვერდის id</td>
+<td><code>AdminPageService.load</code></td>
+<td>404 / "Page not found"</td>
+</tr>
+<tr>
+<td>არასწორი სტატუსი</td>
+<td><code>AdminSupport.parseEnum</code></td>
+<td>მიმდინარე სტატუსი ნარჩუნდება ან backend validation-ის წესით მუშავდება</td>
+</tr>
+<tr>
+<td>ახალი section <code>id</code>-ის გარეშე</td>
+<td><code>applySections</code></td>
+<td>იქმნება ახალი სექცია</td>
+</tr>
+<tr>
+<td>არსებული section <code>id</code>-ით</td>
+<td><code>applySections</code></td>
+<td>განახლდება შესაბამისი სექცია</td>
+</tr>
+<tr>
+<td>payload-დან გამქრალი section</td>
+<td><code>orphanRemoval</code></td>
+<td>წაიშლება section და მისი შვილები</td>
+</tr>
+<tr>
+<td>უცნობი section id</td>
+<td><code>applySections</code></td>
+<td>400 / "Unknown section"</td>
+</tr>
+<tr>
+<td>გვერდის განახლება</td>
+<td><code>AuditService</code></td>
+<td><code>audit_log</code>-ში იწერება <code>page.updated</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9. მონაცემთა ბაზის რუკა</h2>
+<div class="highlight"><pre><span></span><code>erDiagram
+    PAGES ||--o{ PAGE_TRANSLATIONS : "აქვს ენები"
+    PAGES ||--o{ PAGE_SECTIONS : "შეიცავს"
+    MEDIA o|--o{ PAGES : "არის OG სურათი"
+    PAGE_SECTIONS ||--o{ PAGE_SECTION_TRANSLATIONS : "აქვს ენები"
+    PAGE_SECTIONS ||--o{ PAGE_SECTION_ITEMS : "შეიცავს"
+    MEDIA o|--o{ PAGE_SECTIONS : "არის სექციის სურათი"
+    PAGE_SECTION_ITEMS ||--o{ PAGE_SECTION_ITEM_TRANSLATIONS : "აქვს ენები"
+    LOCALES ||--o{ PAGE_TRANSLATIONS : "განსაზღვრავს ენას"
+    LOCALES ||--o{ PAGE_SECTION_TRANSLATIONS : "განსაზღვრავს ენას"
+    LOCALES ||--o{ PAGE_SECTION_ITEM_TRANSLATIONS : "განსაზღვრავს ენას"
+</code></pre></div>
+<p>მთავარი ცხრილები:</p>
+<table>
+<thead>
+<tr>
+<th>ცხრილი</th>
+<th>რას ინახავს</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pages</code></td>
+<td>გვერდის ტექნიკური ინფორმაცია, სტატუსი, რიგი, გამოქვეყნების დრო, OG სურათი</td>
+</tr>
+<tr>
+<td><code>page_translations</code></td>
+<td>გვერდის სათაური, slug, ტექსტი და SEO თითო ენაზე</td>
+</tr>
+<tr>
+<td><code>page_sections</code></td>
+<td>გვერდის შემადგენელი სექციები</td>
+</tr>
+<tr>
+<td><code>page_section_translations</code></td>
+<td>სექციების ტექსტები თითო ენაზე</td>
+</tr>
+<tr>
+<td><code>page_section_items</code></td>
+<td>სექციაში არსებული პუნქტები</td>
+</tr>
+<tr>
+<td><code>page_section_item_translations</code></td>
+<td>პუნქტების ტექსტები თითო ენაზე</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td>ატვირთული სურათების ჩანაწერები</td>
+</tr>
+<tr>
+<td><code>audit_log</code></td>
+<td>ვინ და როდის შეცვალა გვერდი</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. ვის რა დავალება უნდა მისცე</h2>
+<table>
+<thead>
+<tr>
+<th>სურვილი</th>
+<th>პასუხისმგებელი მხარე</th>
+<th>რა უნდა შეიცვალოს</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>გვერდის სათაურის ან ტექსტის შეცვლა</td>
+<td>კონტენტ მენეჯერი</td>
+<td>ამ ეკრანის ენობრივ ჩანართებში</td>
+</tr>
+<tr>
+<td>ახალი სექციის დამატება უკვე მხარდაჭერილი ტიპით</td>
+<td>კონტენტ მენეჯერი</td>
+<td>„+ სექცია“, ტექნიკური key/type შეთანხმებით</td>
+</tr>
+<tr>
+<td>ახალი ვიზუალური ტიპის სექცია</td>
+<td>frontend + backend ანალიტიკოსი</td>
+<td><code>sectionType</code>-ის მნიშვნელობა, საჯარო renderer და მონაცემის კონტრაქტი</td>
+</tr>
+<tr>
+<td>ახალი ენის დამატება</td>
+<td>backend + frontend</td>
+<td><code>locales</code>, CMS locale list, ფორმები და public routing</td>
+</tr>
+<tr>
+<td>გამოქვეყნების თარიღის ხელით მართვა</td>
+<td>backend + frontend</td>
+<td>UI-ში editable field და payload-ში <code>publishedAt</code></td>
+</tr>
+<tr>
+<td>გვერდის წაშლის ფუნქცია</td>
+<td>backend + frontend + ანალიტიკოსი</td>
+<td>ამ editor-ს delete endpoint/ღილაკი არ აქვს; საჭიროა ბიზნეს-წესების განსაზღვრა</td>
+</tr>
+<tr>
+<td>SEO ველების გაფართოება</td>
+<td>frontend + backend + SEO</td>
+<td>translations DTO/entity/schema და metadata rendering</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11">11. მოკლე ინსტრუქცია არატექნიკური მომხმარებლისთვის</h2>
+<ol>
+<li>გახსენი <strong>გვერდები</strong> და აირჩიე სასურველი გვერდი.</li>
+<li>ჯერ აირჩიე ენა: ქართული, English ან Русский.</li>
+<li>შეცვალე სათაური, URL სეგმენტი და ტექსტი.</li>
+<li>თუ გინდა გვერდი გამოჩნდეს, სტატუსად მიუთითე <strong>გამოქვეყნებული</strong>.</li>
+<li>თუ ცვლი სექციებს, არ წაშალო სექცია დაუფიქრებლად — შენახვის შემდეგ ის და მისი პუნქტები ბაზიდანაც წაიშლება.</li>
+<li>დააჭირე <strong>„ცვლილებების შენახვას“</strong>.</li>
+<li>შეამოწმე შესაბამისი საჯარო URL თითოეულ ენაზე.</li>
+</ol>
+<h2 id="12">12. კოდის საწყისი წერტილები დეველოპერისთვის</h2>
+<ul>
+<li>Frontend editor: <code>frontend/app/admin/(panel)/pages/[id]/page.tsx</code></li>
+<li>Section UI: <code>frontend/components/cms/pages/SectionEditor.tsx</code></li>
+<li>Field definitions: <code>frontend/components/cms/pages/model.ts</code></li>
+<li>API controller: <code>backend/src/main/java/ge/opes/api/web/admin/AdminPageController.java</code></li>
+<li>ბიზნეს-ლოგიკა: <code>backend/src/main/java/ge/opes/api/admin/AdminPageService.java</code></li>
+<li>Domain model: <code>backend/src/main/java/ge/opes/api/domain/Page.java</code></li>
+<li>Schema: <code>backend/src/main/resources/db/migration/V1__schema.sql</code></li>
+</ul>
+<h2 id="13-checklist">13. შემოწმების checklist ცვლილების შემდეგ</h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ყველა საჭირო ენის title და slug შევსებულია.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> სტატუსი სწორია (<code>draft</code>/<code>published</code>/<code>archived</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> შესაბამისი OG სურათი არჩეულია.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> სექციების რიგი სწორია.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> დამალული სექციები შემთხვევით არ არის მონიშნული როგორც visible.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> საჯარო გვერდი სამივე ენაზე მუშაობს.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ახალი ან შეცვლილი URL სხვა გვერდს არ ემთხვევა იმავე ენაში.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> audit log-ში ჩანს ცვლილება.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>

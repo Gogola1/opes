@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: opes-api
+  datasource:
+    url: ${OPES_DB_URL:jdbc:sqlserver://localhost:1433;databaseName=OPES;integratedSecurity=true;encrypt=true;trustServerCertificate=true}
+    hikari:
+      pool-name: opes-pool
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        default_schema: dbo
+        default_batch_fetch_size: 50
+        jdbc:
+          time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    encoding: UTF-8
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+server:
+  port: ${OPES_API_PORT:8080}
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+opes:
+  cors:
+    allowed-origins: ${OPES_CORS_ORIGINS:http://localhost:3000}
+  media:
+    storage-dir: ${OPES_MEDIA_DIR:./data/media}
+    public-path: /media
+  security:
+    jwt:
+      issuer: ${OPES_JWT_ISSUER:opes-api}
+      secret: ${OPES_JWT_SECRET:}
+      access-token-ttl: PT15M
+      refresh-token-ttl: P14D
+    admin:
+      bootstrap-email: ${OPES_ADMIN_EMAIL:}
+      bootstrap-password: ${OPES_ADMIN_PASSWORD:}
+      bootstrap-name: ${OPES_ADMIN_NAME:Administrator}

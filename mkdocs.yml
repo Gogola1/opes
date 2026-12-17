@@ -1,0 +1,80 @@
+site_name: OPES Technical Documentation
+site_description: OPES project architecture, pages, API, backend and database documentation
+site_author: OPES
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.details
+  - pymdownx.emoji
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+  - javascripts/mermaid.js
+
+nav:
+  - Home: index.md
+  - Project overview: 01-project-overview.md
+  - Pages:
+      - Pages map: 02-pages-map.md
+      - Public pages: pages/public.md
+      - Admin panel: pages/admin-panel.md
+      - მაგალითი — გვერდის რედაქტორი: pages/admin-page-editor.md
+  - Frontend:
+      - Overview: frontend/index.md
+      - Routing and locales: frontend/routing.md
+      - Components: frontend/components.md
+  - Backend:
+      - Overview: backend/index.md
+      - Controllers and services: backend/modules.md
+      - Authentication and security: backend/security.md
+  - API:
+      - Overview: api/index.md
+      - Public API: api/public.md
+      - Admin API: api/admin.md
+  - Database:
+      - Overview: database/index.md
+      - Tables and relations: database/schema.md
+      - Migrations: database/migrations.md
+  - Architecture:
+      - System architecture: architecture/system.md
+      - Business flows: business-flows/index.md
+  - Engineering guide: engineering-guide.md
+  - Decisions: decisions/index.md
+  - Changelog: changelog/index.md
+  - Glossary: glossary.md
